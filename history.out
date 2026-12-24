@@ -1,0 +1,167 @@
+    1  groupadd students
+    2  useradd -u 1234 -m -G studentsuser1 
+    3  useradd -u 1234 -m -G students user1
+    4  passwd user1
+    5  chage -M 90 user1
+    6  id user1
+    7  chage -l user1
+    8  find / -perm -4000 -type f 2>/dev/null
+    9  find / perm -4000 -type f 2>/dev/null > /root/setuid-files
+   10  find / -perm -4000 -type f 2>/dev/null > /root/setuid-files.out
+   11  rm /root/setuid-files
+   12  cat /root/setuid-files.out
+   13  ps -eo pid,ruid,euid,comm | awk 'NR==1 || ($2>=1000 && $3==0)'
+   14  su user1
+   15  cat /root/privproc.out
+   16  cp /usr/bin/cat/home/user1/mycat
+   17  cp /usr/bin/ cat /home/user1/mycat
+   18  cp /usr/bin/cat /home/user1/mycat
+   19  chown root:root /home/user1/mycat
+   20  chmod 4755 /home/user1/mycat
+   21  ls -l /home/user1/mycat
+   22  su - user1
+   23  cp /usr/bin/chown /home/user1/mychown
+   24  setcap cap_chown+ep /home/user1/mychown
+   25  getcap /home/user1/mychown
+   26  su - user1
+   27  echo 'user1 ALL=(ALL) /usr/bin/date, /usr/bin/timedatectl' > /etc/sudoers.d/user1-time
+   28  chmod 440 /etc/sudoers.d/user1-time
+   29  visudo -c
+   30  su - user1
+   31  history > /root/histiry.out
+   32  stat /home/user1 > /root/stat.out
+   33  stat /home/user1/mycat >> /root/stat.out
+   34  stat /home/user1/mychown >> /root/stat.out
+   35  getcap /home/user1/mychown > /root/getcap.out
+   36  history > /root/history.out
+   37  rm /root/histiry.out
+   38  ls -l /root/*.out
+   39  echo "Мой номер: 58
+   40  echo "Мой номер: 58"
+   41  dnf install -y git
+   42  mkdir /root/mephi-hw
+   43  cd /root/mephi-hw
+   44  cp /root/*.out .
+   45  cp /etc/password /etc/shadow /etc/group /etc/sudoers .
+   46  ping -c 3 8.8.8.8
+   47  echo nameserver 8.8.8.8 > /etc/resolv.conf
+   48  ping -c 3 github.com
+   49  echo nameserver 10.0.2.3 > /etc/resolv.conf
+   50  dnf install -y git
+   51  echo nameserver 10.0.2.3 > /etc/resolv.conf
+   52  chattr +i /etc/resolv.conf
+   53  dnf install -y git
+   54  cp /etc/passwd
+   55  cp /etc/passwd .
+   56  ls
+   57  git config --global user.name elex7773-maker
+   58  git config --global user.email mephi@example.com
+   59  git init
+   60  git add .
+   61  git commit -m MEPHI_homework
+   62  git branch -M main
+   63  git remote add origin https://github.com/[REDACTED]
+   64  git push -u origin main
+   65  ps -eo pid,ruid,euid,comm | awk 'NR==1 || ($2>=1000 && $3==0)'
+   66  ps -eo pid,ruid,euid,comm | awk 'NR==1 || ($2>=1000 && $3==0)' > /root/privproc.out
+   67  cat /root/privproc.out
+   68  cat /etc/os-release
+   69  nmcli connection show
+   70  nmcli connection modify enp0s3 ipv4.method auto
+   71  nmcli connection up enp0s3
+   72  ip a
+   73  hostnamectl set-hostname mephi-2026.domain.local
+   74  hostnamectl
+   75  ping -c 4 8.8.8.8 > ~/ping.out 
+   76  cat ~/ping.out
+   77  dnf update -y
+   78  dnf install -y nginx libcap-ng-utils
+   79  dnf download --destdir=/tmp tcpdump
+   80  ls /tmp/tcpdump*.rpm
+   81  rpm -ivn /tmp/tcpdump-4.99.5-1.red80.x86_64.rpm
+   82  rpm -ivh /tmp/tcpdump-4.99.5-1.red80.x86_64.rpm
+   83  rpm -q tcpdump
+   84  dnf history > ~-dnf.out
+   85  cat~/dnf.out
+   86  dnf history > /root/dnf.out
+   87  cat/root/dnf.out
+   88  cat /root/dnf.out
+   89  lsblk
+   90  poweroff
+   91  lsblk
+   92  fdisk /dev/sdb
+   93  lsblk
+   94  mkfs.ext4 -L MEPHI_WEB /dev/sdb1
+   95  mkdir /mephi-web
+   96  echo 'LABEL=MEPHI_WEB /mephi-web ext4 defaults 0 2' >> /etc/fstab
+   97  cat /etc/fstab
+   98  systemctl daemon-reload
+   99  mount /mephi-web
+  100  lsblk -f
+  101  systemctl start nginx
+  102  systemctl enable nginx
+  103  systemctl status nginx
+  104  journalctl -u nginx -b --no-pager > /root/journalctl.out
+  105  cat /root/journalctl.out
+  106  mkdir -p /data/mephi-2026
+  107  groupadd developers
+  108  groupadd -g 4444 curators
+  109  useradd -m -u 5501 -G developers user1
+  110  id user1
+  111  usermod -u 5501 -aG developers user1
+  112  id user1
+  113  useradd -m -u 5502 -G developers user2
+  114  useradd -m -u 5503 -G developers user3
+  115  useradd -m -G curators curator1
+  116  useradd -m -G curators curator2
+  117  chown root:developers /data/mephi-2026
+  118  chmod 2770 /data/mephi-2026
+  119  setfacl -m g:curators:rx /data/mephi-2026
+  120  setfacl -d -m u::rwx,g::rwx,g:curators:rx,o::--- /data/mephi-2026
+  121  getfacl /data/mephi-2026
+  122  sudo -u user1 touch /data/mephi-2026/test.txt
+  123  getfacl /data/mephi-2026/test.txt
+  124  which tcpdump
+  125  chmod u-s /usr/sbin/tcpdump
+  126  setcap cap_net_raw,cap_net_admin=ep /usr/sbin/tcpdump
+  127  getcap /usr/sbin/tcpdump
+  128  sudo -u user1 tcpdump
+  129  getenforce
+  130  echo 'MEPHI WEB 2026' > /mephi-web/index.html
+  131  cat /etc/nginx.conf
+  132  cat /etc/nginx/nginx.conf
+  133  cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.bak
+  134  sed -i 's|/usr/share/nginx/html|/mephi-web|g' /etc/nginx/nginx.conf
+  135  nginx -t
+  136  semanage fcontext -a -t httpd_sys_content_t'/mephi-web(/.*)?'
+  137  dnf install -y policycoreutils-phyton-utils
+  138  dnf install -y policycoreutils-python-utils
+  139  semanage fcontext -a -t httpd_sys_content_t '/mephi-web(/.*)?'
+  140  restorecon -Rv /mephi-web
+  141  ls -iZ /mephi-web
+  142  ls -lZ /mephi-web
+  143  systemctl restart nginx
+  144  curl http://localhost
+  145  getenforce
+  146  cat /etc/pam.d/login
+  147  cp /etc/pam.d/login /etc/pam.d/login.bak
+  148  sed -i '/^account.*pam_nologin.so/a account required pam_succeed_if.so user notingroup curators' /etc/pam.d/login
+  149  cat /etc/pam.d/login
+  150  grep PASS_MAX_DAYS /etc/login.defs
+  151  cat /etc/security/pwquality.conf
+  152  sed -i 's/^PASS_MAX_DAYS.*/PASS_MAX_DAYS 90/' /etc/login.defs
+  153  echo 'minlen = 12' >> /etc/security/pwquality.conf
+  154  chage -M 90 user1
+  155  chage -M 90 user2
+  156  cgage -M 90 user3
+  157  chage -M 90 user3
+  158  chage -M 90 curator1
+  159  chage -M 90 curator2
+  160  grep '^PASS_MAX_DAYS' /etc/login.defs
+  161  grep '^minlen' /etc/security/pwquality.conf
+  162  chage -l user1
+  163  grep pam_pwquality /etc/pam.d/system-auth
+  164  echo 'Hello from Student: M265248' > /mephi-web/index.html
+  165  curl http://localhost
+  166  getenforce
+  167  history > ~/history.out
